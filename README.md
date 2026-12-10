@@ -16,6 +16,11 @@ bundle install
 bundle exec jekyll serve
 ```
 
+Set `hidden: true` to unlist a post on the homepage. Press **Alt+Shift+D**
+(**Option+Shift+D** on Mac) there to toggle unlisted posts. These posts are still public
+at their URLs. Set `draft: true` to omit a post from the feed and `sitemap: false`
+to omit it from a generated sitemap.
+
 To make a standalone image open in the image viewer, add the `expandable` class:
 
 ```markdown

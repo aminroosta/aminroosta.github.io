@@ -23,8 +23,9 @@ layout: base
     {%- endif -%}
     <ul class="post-list">
       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+      {%- assign hidden_posts = posts | where: "hidden", true -%}
       {%- for post in posts -%}
-      <li>
+      <li{% if post.hidden == true %} data-hidden-post hidden{% endif %}>
         <span class="post-meta">{{ post.date | date: date_format }}</span>
         <h3>
           <a class="post-link" href="{{ post.url | relative_url }}">
@@ -37,6 +38,21 @@ layout: base
       </li>
       {%- endfor -%}
     </ul>
+    {%- if hidden_posts.size > 0 %}
+      <script>
+        (() => {
+          const posts = document.querySelectorAll('.post-list [data-hidden-post]');
+          document.addEventListener('keydown', (event) => {
+            if (event.code !== 'KeyD' || !event.altKey || !event.shiftKey ||
+                event.ctrlKey || event.metaKey || event.repeat || event.defaultPrevented ||
+                event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+            event.preventDefault();
+            const hide = !posts[0].hidden;
+            posts.forEach(post => { post.hidden = hide; });
+          });
+        })();
+      </script>
+    {%- endif %}
 
     {% if site.paginate %}
       <div class="pager">

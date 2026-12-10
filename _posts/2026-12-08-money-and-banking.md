@@ -5,6 +5,9 @@ author: Perry Mehrling
 date: 2026-12-08 00:00:00 +0000
 categories: [economics, money-and-banking]
 lecture_nav: true
+hidden: true
+draft: true # Exclude from the Atom feed.
+sitemap: false
 ---
 
 A lightly edited transcript of Perry Mehrling’s [Economics of Money and Banking](https://www.youtube.com/playlist?list=PLSuwqsAnJMtwZEwkJgHZCod2xP9b7skF5). The headings, diagrams, and italic notes are editorial.
