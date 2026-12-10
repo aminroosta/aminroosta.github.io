@@ -1,2 +1,96 @@
-// Placeholder to allow defining custom styles that override everything else.
-// (Use `_sass/minima/custom-variables.scss` to override variable defaults)
+.expandable-image-trigger {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  vertical-align: middle;
+
+  img {
+    display: block;
+    height: auto;
+  }
+}
+
+.expandable-image-trigger:focus-visible,
+.expandable-image-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.expandable-image-open img {
+  visibility: hidden;
+}
+
+:root:has(.expandable-image-viewer[open]) {
+  overflow: hidden;
+
+  body {
+    // Keep the article in place when the scrollbar disappears.
+    padding-right: var(--expandable-scrollbar-width, 0px);
+  }
+}
+
+.expandable-image-viewer {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(.5rem, 2vw, 1rem);
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .75);
+  }
+
+  img {
+    place-self: center;
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+    cursor: auto;
+    view-transition-name: expandable-image;
+  }
+}
+
+.expandable-image-close {
+  justify-self: end;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: .35rem;
+  padding: 0;
+  background: #171717;
+  color: white;
+  font: 1.35rem/1 $base-font-family;
+  cursor: pointer;
+}
+
+.expandable-image-transition:not(.expandable-image-open) img {
+  view-transition-name: expandable-image;
+}
+
+::view-transition-group(expandable-image),
+::view-transition-group(root) {
+  animation-duration: 200ms;
+}
+
+::view-transition-old(expandable-image),
+::view-transition-new(expandable-image) {
+  animation: none;
+}

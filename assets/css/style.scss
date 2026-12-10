@@ -4,14 +4,27 @@
 
 @import
   "minima/skins/{{ site.minima.skin | default: 'classic' }}",
-  "minima/initialize";
+  "minima/initialize",
+  "lecture-nav";
+
+.site-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 
 @media (prefers-color-scheme: dark) {
-  html {
-    filter: invert(1) hue-rotate(180deg);
-    background: white;
+  body {
+    background-color: invert($background-color);
   }
-  img {
+
+  // Keep the image viewer outside the inverted page.
+  .site-content {
     filter: invert(1) hue-rotate(180deg);
+    background-color: $background-color;
+
+    img, iframe[src^="https://www.youtube-nocookie.com/embed/"] {
+      filter: invert(1) hue-rotate(180deg);
+    }
   }
 }

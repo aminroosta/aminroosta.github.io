@@ -5,15 +5,18 @@
 
   <body>
 
-    {%- include header.html -%}
+    <div class="site-content">
+      {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </main>
+      <main class="page-content" aria-label="Content">
+        <div class="wrapper">
+          {{ content }}
+        </div>
+      </main>
 
-    {%- include footer.html -%}
+      {%- include footer.html -%}
+    </div>
+    {%- include expandable-images.html -%}
 
   </body>
 
