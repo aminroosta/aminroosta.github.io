@@ -42,13 +42,33 @@ layout: base
       <script>
         (() => {
           const posts = document.querySelectorAll('.post-list [data-hidden-post]');
+          const togglePosts = () => {
+            const hide = !posts[0].hidden;
+            posts.forEach(post => { post.hidden = hide; });
+          };
+
           document.addEventListener('keydown', (event) => {
             if (event.code !== 'KeyD' || !event.altKey || !event.shiftKey ||
                 event.ctrlKey || event.metaKey || event.repeat || event.defaultPrevented ||
                 event.target.closest?.('input, textarea, select, [contenteditable]')) return;
             event.preventDefault();
-            const hide = !posts[0].hidden;
-            posts.forEach(post => { post.hidden = hide; });
+            togglePosts();
+          });
+
+          let titleTaps = 0;
+          let lastTitleTap = 0;
+          document.querySelector('.site-header .site-title').addEventListener('click', (event) => {
+            if (event.detail === 0 || event.altKey || event.shiftKey ||
+                event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+            event.preventDefault();
+
+            const now = performance.now();
+            if (now - lastTitleTap > 800) titleTaps = 0;
+            lastTitleTap = now;
+            if (++titleTaps === 5) {
+              titleTaps = 0;
+              togglePosts();
+            }
           });
         })();
       </script>
